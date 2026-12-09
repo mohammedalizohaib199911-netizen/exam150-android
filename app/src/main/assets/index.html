@@ -2,11 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#f5f7fa"><title>Exam150</title>
+<meta name="theme-color" content="#f5f7fa"><title>Exam150 | المهندس محمد علي زهيب</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#183746;font-family:Tahoma,Arial,sans-serif}
 main{max-width:720px;margin:auto;padding:20px 16px 36px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 20px}
 h1{font-size:24px;margin:0;color:#174b60}.sub{color:#71818a;font-size:14px;margin-top:7px}
+.brand{font-size:13px;color:#52717c;margin-top:6px;font-weight:bold}
 .panel{background:white;border:1px solid #e1e8eb;border-radius:22px;padding:20px;box-shadow:0 5px 22px #163b4a0b}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.stat{border:1px solid #e0e7e9;border-radius:15px;padding:13px 5px;text-align:center}.stat b{display:block;font-size:23px;color:#174b60}.stat span{font-size:12px;color:#77858b}
 .progress{height:8px;background:#e8eef0;border-radius:9px;overflow:hidden}.bar{height:100%;width:0;background:#50aaa4}
@@ -17,11 +18,11 @@ h1{font-size:24px;margin:0;color:#174b60}.sub{color:#71818a;font-size:14px;margi
 .note{margin-top:16px;padding:13px;border-radius:13px;background:#f4f7f8;line-height:1.8;white-space:pre-wrap}
 .actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}button.primary,.secondary{border:0;border-radius:14px;padding:13px 18px;font:inherit;font-weight:bold}.primary{background:#176078;color:white}.secondary{background:#edf2f4;color:#294754}
 button:disabled{opacity:.45}.empty{text-align:center;padding:36px 14px;line-height:2;color:#63747b}
-.small{font-size:13px;color:#71818a;margin-top:18px;line-height:1.8}
+.small{font-size:13px;color:#71818a;margin-top:18px;line-height:1.8;text-align:center}
 </style></head><body><main>
-<div class="top"><div><h1>Exam150</h1><div class="sub">امتحان تفاعلي — 150 سؤالاً</div></div><button class="secondary" id="review">مراجعة الأخطاء</button></div>
+<div class="top"><div><h1>Exam150</h1><div class="sub">امتحان تفاعلي — 150 سؤالاً</div><div class="brand">إعداد وتطوير المهندس محمد علي زهيب</div></div><button class="secondary" id="review">مراجعة الأخطاء</button></div>
 <section class="panel" id="app"><div class="empty">يجري تجهيز بنك الأسئلة من ملف PDF الأصلي.<br>لن تظهر أسئلة تجريبية أو معلومات من خارج المصدر.</div></section>
-<div class="small">يعمل التطبيق محلياً بعد تثبيته. تُحفظ النتائج على الجهاز.</div>
+<div class="small">إعداد وتطوير المهندس محمد علي زهيب<br>يعمل التطبيق محلياً بعد تثبيته، وتُحفظ النتائج على الجهاز.</div>
 </main>
 <script>
 const app=document.getElementById('app');let bank=[],order=[],pos=0,answers={},reviewMode=false;
