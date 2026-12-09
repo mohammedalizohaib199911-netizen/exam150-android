@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#f5f7fa"><title>Exam150</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#183746;font-family:Tahoma,Arial,sans-serif}
+main{max-width:720px;margin:auto;padding:20px 16px 36px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 20px}
+h1{font-size:24px;margin:0;color:#174b60}.sub{color:#71818a;font-size:14px;margin-top:7px}
+.panel{background:white;border:1px solid #e1e8eb;border-radius:22px;padding:20px;box-shadow:0 5px 22px #163b4a0b}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.stat{border:1px solid #e0e7e9;border-radius:15px;padding:13px 5px;text-align:center}.stat b{display:block;font-size:23px;color:#174b60}.stat span{font-size:12px;color:#77858b}
+.progress{height:8px;background:#e8eef0;border-radius:9px;overflow:hidden}.bar{height:100%;width:0;background:#50aaa4}
+.question{font-size:21px;line-height:1.8;font-weight:bold;margin:24px 0 18px;white-space:pre-wrap}
+.options{display:grid;gap:11px}.option{display:flex;gap:12px;align-items:center;text-align:right;width:100%;padding:14px;border:1px solid #dce5e8;border-radius:17px;background:white;color:#263d48;font:inherit;font-size:17px;line-height:1.7}
+.letter{flex:0 0 42px;height:42px;border-radius:13px;background:#edf4f5;display:grid;place-items:center;font-weight:bold;color:#174b60;direction:ltr}
+.option:disabled{opacity:1}.option.correct{border:2px solid #2d9874;background:#f0faf5}.option.wrong{border:2px solid #c85b5b;background:#fff5f5}
+.note{margin-top:16px;padding:13px;border-radius:13px;background:#f4f7f8;line-height:1.8;white-space:pre-wrap}
+.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}button.primary,.secondary{border:0;border-radius:14px;padding:13px 18px;font:inherit;font-weight:bold}.primary{background:#176078;color:white}.secondary{background:#edf2f4;color:#294754}
+button:disabled{opacity:.45}.empty{text-align:center;padding:36px 14px;line-height:2;color:#63747b}
+.small{font-size:13px;color:#71818a;margin-top:18px;line-height:1.8}
+</style></head><body><main>
+<div class="top"><div><h1>Exam150</h1><div class="sub">امتحان تفاعلي — 150 سؤالاً</div></div><button class="secondary" id="review">مراجعة الأخطاء</button></div>
+<section class="panel" id="app"><div class="empty">يجري تجهيز بنك الأسئلة من ملف PDF الأصلي.<br>لن تظهر أسئلة تجريبية أو معلومات من خارج المصدر.</div></section>
+<div class="small">يعمل التطبيق محلياً بعد تثبيته. تُحفظ النتائج على الجهاز.</div>
+</main>
+<script>
+const app=document.getElementById('app');let bank=[],order=[],pos=0,answers={},reviewMode=false;
+const $=id=>document.getElementById(id);
+async function init(){try{const r=await fetch('questions.json');bank=await r.json();if(!Array.isArray(bank)||!bank.length){showEmpty();return}start()}catch(e){showEmpty()}}
+function showEmpty(){app.innerHTML='<div class="empty">بنك الأسئلة لم يُستكمل بعد.<br>سيُضاف بعد مراجعة نص الأسئلة والإجابات ومطابقتها مع صفحات PDF.</div>'}
+function start(review=false){reviewMode=review;order=(review?bank.filter(q=>answers[q.id]&&answers[q.id]!==q.correct):[...bank]).map(q=>q.id).sort(()=>Math.random()-.5);pos=0;render()}
+function render(){if(pos>=order.length){finish();return}const q=bank.find(x=>x.id===order[pos]);const chosen=answers[q.id];const done=chosen!==undefined;
+app.innerHTML='<div class="sub">السؤال '+(pos+1)+' من '+order.length+'</div><div class="progress"><div class="bar" style="width:'+((pos+1)/order.length*100)+'%"></div></div><div class="stats"><div class="stat"><b>'+Object.keys(answers).filter(id=>{let x=bank.find(q=>q.id===id);return x&&answers[id]===x.correct}).length+'</b><span>صحيحة</span></div><div class="stat"><b>'+Object.keys(answers).filter(id=>{let x=bank.find(q=>q.id===id);return x&&answers[id]!==x.correct}).length+'</b><span>خاطئة</span></div><div class="stat"><b>'+Math.round(Object.keys(answers).filter(id=>{let x=bank.find(q=>q.id===id);return x&&answers[id]===x.correct}).length/Math.max(1,Object.keys(answers).length)*100)+'%</b><span>نسبة الإجابات</span></div></div><div class="question"></div><div class="options"></div><div id="feedback"></div><div class="actions"><button class="primary" id="next" '+(!done?'disabled':'')+'>'+(pos===order.length-1?'إنهاء':'السؤال التالي')+'</button><button class="secondary" id="quit">إنهاء الامتحان</button></div>';
+app.querySelector('.question').textContent=q.question;const opts=app.querySelector('.options');q.options.forEach((o,i)=>{const b=document.createElement('button');b.className='option';b.disabled=done;b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span><span></span>';b.lastChild.textContent=o;b.onclick=()=>choose(q,String.fromCharCode(65+i));if(done&&String.fromCharCode(65+i)===q.correct)b.classList.add('correct');if(done&&String.fromCharCode(65+i)===chosen&&chosen!==q.correct)b.classList.add('wrong');opts.appendChild(b)});
+if(done){const f=$('feedback');f.className='note';f.textContent=chosen===q.correct?'إجابة صحيحة':'إجابة خاطئة. الإجابة الصحيحة: '+q.correct+(q.reference?'\nالمرجع: '+q.reference:'')+(q.explanation?'\n'+q.explanation:'')}
+$('next').onclick=()=>{pos++;render()};$('quit').onclick=finish}
+function choose(q,a){answers[q.id]=a;localStorage.setItem('exam150_answers',JSON.stringify(answers));render()}
+function finish(){const correct=Object.keys(answers).filter(id=>{let q=bank.find(x=>x.id===id);return q&&answers[id]===q.correct}).length;const wrong=Object.keys(answers).length-correct;const result={date:new Date().toISOString(),correct,wrong,total:Object.keys(answers).length};let history=JSON.parse(localStorage.getItem('exam150_history')||'[]');history.push(result);localStorage.setItem('exam150_history',JSON.stringify(history));app.innerHTML='<div class="empty"><h2>انتهى الامتحان</h2><div>الإجابات الصحيحة: '+correct+'</div><div>الإجابات الخاطئة: '+wrong+'</div><div>الدرجة: '+correct+' من '+bank.length+'</div><div class="actions"><button class="primary" id="again">امتحان جديد</button><button class="secondary" id="wrong">مراجعة الأخطاء</button></div></div>';$('again').onclick=()=>{answers={};localStorage.removeItem('exam150_answers');start()};$('wrong').onclick=()=>start(true)}
+$('review').onclick=()=>{answers=JSON.parse(localStorage.getItem('exam150_answers')||'{}');start(true)};
+answers=JSON.parse(localStorage.getItem('exam150_answers')||'{}');init();
+</script></body></html>
